@@ -1,7 +1,9 @@
 # gx068-pc
 
-A native Windows program for one arcade board: Konami's GX068, the 1992 hardware that runs *Asterix*.
-It emulates the board and draws the picture with its own OpenGL renderer, in widescreen and up to 4K.
+An unofficial Windows port of Konami's 1992 arcade game *Asterix* (GX068 hardware): a built-in emulator for this one game,
+with its own OpenGL renderer, widescreen, up to 4K and optional enhanced graphics. **No ROM included.**
+
+**[Download the latest version for Windows](https://github.com/tworth801/gx068-pc/releases/latest)**: get `gx068-pc-windows.zip` and add your own `asterix.zip`.
 
 > **Unofficial fan project, free of charge.** Not affiliated with or endorsed by Konami or the publisher of Asterix.
 > All trademarks and game content belong to their owners.
@@ -45,12 +47,15 @@ infinite lives, when switched on, tops up the life counter in memory.
 
 ## Playing
 
-1. Download the zip from **Releases** and unpack it, but not in `Program Files`: settings are stored next to the program.
+1. Download `gx068-pc-windows.zip` from [Releases](https://github.com/tworth801/gx068-pc/releases/latest) and unpack it, but not in `Program Files`: settings are stored next to the program.
 2. Put your own `asterix.zip` next to `gx068-pc.exe`.
 3. Start `gx068-pc.exe`. The program is not signed, so Windows SmartScreen may warn you.
 
 It has been tested with the European EAD set (`068_ea_d01.8c`). The EAC, EAA, AAD and JAD sets are recognised but untested.
 You need 64-bit Windows and a graphics card with OpenGL 3.3.
+
+This version was tested under Wine with software rendering, not yet on real Windows hardware. Something wrong?
+Please open an [issue](https://github.com/tworth801/gx068-pc/issues) with the level, your graphics card and a screenshot.
 
 | | Punch | Jump | Start | Coin | Move |
 |---|---|---|---|---|---|
@@ -111,7 +116,7 @@ build/linux/gpucheck asterix.zip - 0 2500 48 10
 
 ## How it works
 
-This is an emulator for a single game, not a static recompilation. `src/machine.cpp` contains the board: 68000 and Z80,
+This is an emulator for a single game, not a static recompilation: the game code is read from your own ROM and is not part of this project. `src/machine.cpp` contains the board: 68000 and Z80,
 YM2151 and K053260 sound, the K056832 tilemaps, K053244/K053245 sprites and K053251 priority mixer.
 Once per frame it copies the video state (`src/video_state.h`), and `src/render_gpu.cpp` draws from that copy.
 The renderer cannot influence the game.
