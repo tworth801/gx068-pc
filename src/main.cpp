@@ -338,7 +338,8 @@ int main(int argc, char **argv) {
         if (a == "--test" && i + 2 < argc) { test_frames = atoi(argv[i + 1]); test_png = argv[i + 2]; i += 2; }
         else if (a == "--test-menu") test_menu = 1;
         else if (a == "--no-gpu") no_gpu = true;
-        else if (a == "--test-pad" && i + 1 < argc) script = argv[++i]; else arg_rom = a;
+        else if (a == "--test-pad" && i + 1 < argc) script = argv[++i];
+        else if (a == "--game" && i + 1 < argc) arg_rom = argv[++i]; else arg_rom = a;
     }
     SDL_SetHint(SDL_HINT_WINDOWS_DPI_AWARENESS, "permonitorv2"); SDL_SetHint(SDL_HINT_GAMECONTROLLER_USE_BUTTON_LABELS, "0");
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER) != 0 && SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER) != 0) {
