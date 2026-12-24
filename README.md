@@ -5,6 +5,8 @@ with its own OpenGL renderer, widescreen, up to 4K and optional enhanced graphic
 
 **[Download the latest version for Windows](https://github.com/tworth801/gx068-pc/releases/latest)**: get the Windows zip and add your own `asterix.zip`.
 
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 > **Unofficial fan project, free of charge.** Not affiliated with or endorsed by Konami or the publisher of Asterix.
 > All trademarks and game content belong to their owners.
 >
@@ -62,6 +64,8 @@ Please open an [issue](https://github.com/tworth801/gx068-pc/issues) with the le
 | Xbox controller | X / B | A / Y | Menu | View | D-pad or left stick |
 | Keyboard, player 1 | Z | X | 1 | 5 | Arrow keys |
 | Keyboard, player 2 | G | H | 2 | 6 | WASD |
+
+To start with a ROM from another place: `gx068-pc.exe --game "D:\Games\asterix.zip"`.
 
 `F1` or View + Menu: settings. `F2`: the arcade service menu. `F5`: save. `F8`: load. `F11`: window or full screen.
 
