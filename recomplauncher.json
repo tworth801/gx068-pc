@@ -23,6 +23,7 @@
       "gx068-pc.exe"
     ],
     "args": [
+      "--game",
       "{input:game}"
     ]
   },
@@ -246,6 +247,29 @@
       }
     },
     {
+      "id": "vsync",
+      "label": "VSync",
+      "group": "Picture",
+      "help": "Prevents tearing.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "vsync": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "vsync": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "vsync": "1"
+      }
+    },
+    {
       "id": "free_play",
       "label": "Free Play",
       "group": "Game",
@@ -415,10 +439,28 @@
       }
     }
   ],
+  "folders": {
+    "saves": [
+      {
+        "path": "{data}/saves"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "saves",
+      "label": "Open Saves Folder",
+      "open": "saves"
+    }
+  ],
   "system": {
     "windows": {
       "graphics": {
         "opengl": "3.3"
+      },
+      "minimum": {
+        "os": "64-bit Windows",
+        "gpu": "A graphics card with OpenGL 3.3"
       }
     }
   }
