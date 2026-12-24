@@ -1,0 +1,26 @@
+# Never commit game data, saved games or personal settings
+*.zip
+*.nv
+*.sav
+*.7z
+*.rar
+068*
+roms/
+saves/
+opslag/
+settings.ini
+instellingen.ini
+*.wav
+*.png
+*.jpg
+!docs/screenshots/*.png
+
+# Build output and downloads
+build/
+gen/
+dist/
+*.exe
+*.o
+*.a
+third_party/sdl2-mingw/
+third_party/sdl2.tar.gz
