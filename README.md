@@ -3,7 +3,7 @@
 An unofficial Windows port of Konami's 1992 arcade game *Asterix* (GX068 hardware): a built-in emulator for this one game,
 with its own OpenGL renderer, widescreen, up to 4K and optional enhanced graphics. **No ROM included.**
 
-**[Download the latest version for Windows](https://github.com/tworth801/gx068-pc/releases/latest)**: get `gx068-pc-windows.zip` and add your own `asterix.zip`.
+**[Download the latest version for Windows](https://github.com/tworth801/gx068-pc/releases/latest)**: get the Windows zip and add your own `asterix.zip`.
 
 > **Unofficial fan project, free of charge.** Not affiliated with or endorsed by Konami or the publisher of Asterix.
 > All trademarks and game content belong to their owners.
@@ -47,7 +47,7 @@ infinite lives, when switched on, tops up the life counter in memory.
 
 ## Playing
 
-1. Download `gx068-pc-windows.zip` from [Releases](https://github.com/tworth801/gx068-pc/releases/latest) and unpack it, but not in `Program Files`: settings are stored next to the program.
+1. Download the Windows zip from [Releases](https://github.com/tworth801/gx068-pc/releases/latest) and unpack it, but not in `Program Files`: settings are stored next to the program.
 2. Put your own `asterix.zip` next to `gx068-pc.exe`.
 3. Start `gx068-pc.exe`. The program is not signed, so Windows SmartScreen may warn you.
 
@@ -64,6 +64,11 @@ Please open an [issue](https://github.com/tworth801/gx068-pc/issues) with the le
 | Keyboard, player 2 | G | H | 2 | 6 | WASD |
 
 `F1` or View + Menu: settings. `F2`: the arcade service menu. `F5`: save. `F8`: load. `F11`: window or full screen.
+
+### With RecompLauncher
+
+The release contains a `recomplauncher.json`, so [RecompLauncher](https://github.com/elripalda/RecompLauncher) can ask for your ROM and show the main settings.
+Settings and saves then go in the launcher's data folder (`RECOMPLAUNCHER_DATA`).
 
 ## Settings (F1)
 

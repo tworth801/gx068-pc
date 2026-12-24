@@ -1,0 +1,425 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Asterix (arcade)",
+  "repo": "tworth801/gx068-pc",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your own ROM set of the arcade game Asterix (asterix.zip)",
+      "help": "The European EAD set is tested. The EAC, EAA, AAD and JAD sets are recognised but untested.",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "zip"
+          ]
+        }
+      ]
+    }
+  ],
+  "start": {
+    "program": [
+      "gx068-pc.exe"
+    ],
+    "args": [
+      "{input:game}"
+    ]
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [
+        {
+          "path": "{data}/settings.ini"
+        }
+      ]
+    }
+  ],
+  "saves": [
+    "{data}/saves"
+  ],
+  "settings": [
+    {
+      "id": "aspect",
+      "label": "Aspect ratio",
+      "group": "Picture",
+      "help": "Widescreen really shows more of the level.",
+      "choices": [
+        {
+          "label": "Widescreen 16:9",
+          "set": {
+            "aspect": "0"
+          }
+        },
+        {
+          "label": "Widescreen 16:10",
+          "set": {
+            "aspect": "1"
+          }
+        },
+        {
+          "label": "Original 4:3",
+          "set": {
+            "aspect": "2"
+          }
+        }
+      ],
+      "defaults": {
+        "aspect": "0"
+      }
+    },
+    {
+      "id": "filter",
+      "label": "Picture filter",
+      "group": "Picture",
+      "help": "Comic lines draws clean, smooth outlines. Sharp pixels is the original picture.",
+      "choices": [
+        {
+          "label": "Sharp pixels (original)",
+          "set": {
+            "filter": "0"
+          }
+        },
+        {
+          "label": "Comic lines",
+          "set": {
+            "filter": "1"
+          }
+        },
+        {
+          "label": "Soft",
+          "set": {
+            "filter": "2"
+          }
+        },
+        {
+          "label": "CRT tube",
+          "set": {
+            "filter": "3"
+          }
+        },
+        {
+          "label": "Comic lines + CRT",
+          "set": {
+            "filter": "4"
+          }
+        }
+      ],
+      "defaults": {
+        "filter": "1"
+      }
+    },
+    {
+      "id": "glow",
+      "label": "Glow",
+      "group": "Picture",
+      "help": "Light from the magic potion and fire.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "glow": "0"
+          }
+        },
+        {
+          "label": "Subtle",
+          "set": {
+            "glow": "1"
+          }
+        },
+        {
+          "label": "Strong",
+          "set": {
+            "glow": "2"
+          }
+        }
+      ],
+      "defaults": {
+        "glow": "1"
+      }
+    },
+    {
+      "id": "res",
+      "label": "Resolution",
+      "group": "Picture",
+      "help": "Automatic follows your display.",
+      "choices": [
+        {
+          "label": "Automatic (display)",
+          "set": {
+            "res": "0"
+          }
+        },
+        {
+          "label": "1280 x 720",
+          "set": {
+            "res": "1"
+          }
+        },
+        {
+          "label": "1600 x 900",
+          "set": {
+            "res": "2"
+          }
+        },
+        {
+          "label": "1920 x 1080",
+          "set": {
+            "res": "3"
+          }
+        },
+        {
+          "label": "1920 x 1200",
+          "set": {
+            "res": "4"
+          }
+        },
+        {
+          "label": "2560 x 1440",
+          "set": {
+            "res": "5"
+          }
+        },
+        {
+          "label": "2560 x 1600",
+          "set": {
+            "res": "6"
+          }
+        },
+        {
+          "label": "3840 x 2160 (4K)",
+          "set": {
+            "res": "7"
+          }
+        }
+      ],
+      "defaults": {
+        "res": "0"
+      }
+    },
+    {
+      "id": "fullscreen",
+      "label": "Full screen",
+      "group": "Picture",
+      "help": "Also with F11 in the game.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "fullscreen": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "fullscreen": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "fullscreen": "1"
+      }
+    },
+    {
+      "id": "renderer",
+      "label": "Renderer",
+      "group": "Picture",
+      "help": "Choose the processor if the picture is wrong or stutters. Glow needs the graphics card.",
+      "choices": [
+        {
+          "label": "Graphics card",
+          "set": {
+            "renderer": "0"
+          }
+        },
+        {
+          "label": "Processor (fallback)",
+          "set": {
+            "renderer": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "renderer": "0"
+      }
+    },
+    {
+      "id": "free_play",
+      "label": "Free Play",
+      "group": "Game",
+      "help": "No coins needed.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "free_play": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "free_play": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "free_play": "1"
+      }
+    },
+    {
+      "id": "inf_lives",
+      "label": "Infinite lives",
+      "group": "Game",
+      "help": "Cheat for players 1 and 2.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "inf_lives": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "inf_lives": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "inf_lives": "1"
+      }
+    },
+    {
+      "id": "no_continue_limit",
+      "label": "Unlimited continues",
+      "group": "Game",
+      "help": "Removes the game's continue limit.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "no_continue_limit": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "no_continue_limit": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "no_continue_limit": "1"
+      }
+    },
+    {
+      "id": "lives",
+      "label": "Lives per credit",
+      "group": "Game",
+      "help": "How many lives a credit gives.",
+      "choices": [
+        {
+          "label": "1",
+          "set": {
+            "lives": "1"
+          }
+        },
+        {
+          "label": "2",
+          "set": {
+            "lives": "2"
+          }
+        },
+        {
+          "label": "3",
+          "set": {
+            "lives": "3"
+          }
+        },
+        {
+          "label": "4",
+          "set": {
+            "lives": "4"
+          }
+        },
+        {
+          "label": "5",
+          "set": {
+            "lives": "5"
+          }
+        }
+      ],
+      "defaults": {
+        "lives": "3"
+      }
+    },
+    {
+      "id": "difficulty",
+      "label": "Difficulty",
+      "group": "Game",
+      "help": "From very easy to hardest.",
+      "choices": [
+        {
+          "label": "1 - very easy",
+          "set": {
+            "difficulty": "0"
+          }
+        },
+        {
+          "label": "2 - easy",
+          "set": {
+            "difficulty": "1"
+          }
+        },
+        {
+          "label": "3 - fairly easy",
+          "set": {
+            "difficulty": "2"
+          }
+        },
+        {
+          "label": "4 - medium",
+          "set": {
+            "difficulty": "3"
+          }
+        },
+        {
+          "label": "5 - a bit harder",
+          "set": {
+            "difficulty": "4"
+          }
+        },
+        {
+          "label": "6 - hard",
+          "set": {
+            "difficulty": "5"
+          }
+        },
+        {
+          "label": "7 - very hard",
+          "set": {
+            "difficulty": "6"
+          }
+        },
+        {
+          "label": "8 - hardest",
+          "set": {
+            "difficulty": "7"
+          }
+        }
+      ],
+      "defaults": {
+        "difficulty": "4"
+      }
+    }
+  ],
+  "system": {
+    "windows": {
+      "graphics": {
+        "opengl": "3.3"
+      }
+    }
+  }
+}

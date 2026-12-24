@@ -62,11 +62,11 @@ struct Config {
 } cfg;
 static const struct { const char *name; int w, h; } RES[] = {{"Automatic (display)", 0, 0}, {"1280 x 720 (HD)", 1280, 720}, {"1600 x 900", 1600, 900},
     {"1920 x 1080 (Full HD)", 1920, 1080}, {"1920 x 1200", 1920, 1200}, {"2560 x 1440 (QHD)", 2560, 1440}, {"2560 x 1600", 2560, 1600}, {"3840 x 2160 (4K)", 3840, 2160}};
-static fs::path base_dir;
+static fs::path base_dir, data_dir; // program folder; where settings and saves go (the same folder, unless a launcher gives another one)
 #define FIELDS(X) X(fullscreen) X(res) X(aspect) X(filter) X(glow) X(renderer) X(vsync) X(volume) X(show_fps) X(inf_lives) X(no_continue_limit) X(free_play) X(lives) X(difficulty) \
     X(stereo) X(attract_sound) X(swap_buttons) X(skip_test) X(deadzone)
 static void save_cfg() {
-    std::ofstream f(base_dir / "settings.ini");
+    std::ofstream f(data_dir / "settings.ini");
 #define X(n) f << #n << "=" << cfg.n << "\n";
     FIELDS(X)
 #undef X
@@ -77,7 +77,7 @@ static void take_over_old_files() { // earlier versions used Dutch names; never 
     mv("instellingen.ini", "settings.ini"); mv("opslag", "saves"); mv(fs::path("saves") / "snelopslag.sav", fs::path("saves") / "quicksave.sav");
 }
 static void load_cfg() {
-    std::ifstream f(base_dir / "settings.ini"); std::string l; bool older = f.good();
+    std::ifstream f(data_dir / "settings.ini"); std::string l; bool older = f.good() && data_dir == base_dir;
     while (std::getline(f, l)) {
         if (!l.empty() && l.back() == '\r') l.pop_back();
         size_t e = l.find('='); if (e == std::string::npos) continue;
@@ -102,10 +102,10 @@ static bool gpu_ok; static ax::VideoState frame; static bool frame_new; // the p
 static bool on_gpu() { return gpu_ok && !cfg.renderer; }
 static int extra_for() { return cfg.aspect == 0 ? 48 : cfg.aspect == 1 ? 28 : 0; }
 
-static fs::path nv_path() { return base_dir / "saves" / "asterix.nv"; }
+static fs::path nv_path() { return data_dir / "saves" / "asterix.nv"; }
 static void write_nv() {
     if (!running) return;
-    std::error_code ec; fs::create_directories(base_dir / "saves", ec);
+    std::error_code ec; fs::create_directories(data_dir / "saves", ec);
     std::ofstream(nv_path(), std::ios::binary).write((char *)ax::nvram(), 128);
 }
 static std::array<int, 6> applied; // options that only count after a restart
@@ -141,7 +141,7 @@ static std::string pick_rom() {
 }
 static void state_io(bool save) {
     if (!running) return;
-    fs::path p = base_dir / "saves" / "quicksave.sav"; std::error_code ec; fs::create_directories(p.parent_path(), ec);
+    fs::path p = data_dir / "saves" / "quicksave.sav"; std::error_code ec; fs::create_directories(p.parent_path(), ec);
     if (save) { auto d = ax::save_state(); std::ofstream f(p, std::ios::binary); f.write((char *)d.data(), d.size()); f.close(); toast(f ? "Game saved (F8 = load)" : "Saving failed"); }
     else { std::ifstream f(p, std::ios::binary); std::vector<uint8_t> d((std::istreambuf_iterator<char>(f)), {}); toast(ax::load_state(d) ? "Game loaded" : "No usable saved game found"); }
 }
@@ -345,7 +345,14 @@ int main(int argc, char **argv) {
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "GX068-PC", SDL_GetError(), nullptr); return 1;
     }
     if (char *b = SDL_GetBasePath()) { base_dir = fs::u8path(b); SDL_free(b); }
-    take_over_old_files(); load_cfg();
+    data_dir = base_dir;
+#ifdef _WIN32
+    if (const wchar_t *d = _wgetenv(L"RECOMPLAUNCHER_DATA"); d && *d) data_dir = d;
+#else
+    if (const char *d = getenv("RECOMPLAUNCHER_DATA"); d && *d) data_dir = d;
+#endif
+    if (data_dir == base_dir) take_over_old_files(); else { std::error_code ec; fs::create_directories(data_dir, ec); }
+    load_cfg();
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3); SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3); SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
     win = SDL_CreateWindow("GX068-PC", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1280, 720, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
     SDL_GLContext ctx = win ? SDL_GL_CreateContext(win) : nullptr;
